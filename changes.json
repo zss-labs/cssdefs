@@ -1,34 +1,21 @@
 {
-  "date": "2026-11-20",
+  "date": "2026-11-27",
   "added": [
     {
-      "property": "textBox",
+      "property": "marginTrim",
       "values": [
-        "`${'text' | 'ideographic' | 'ideographic-ink' | 'cap' | 'ex'} ${'text' | 'ideographic' | 'ideographic-ink' | 'alphabetic'}`"
-      ]
-    },
-    {
-      "property": "textBoxEdge",
-      "values": [
-        "`${'text' | 'ideographic' | 'ideographic-ink' | 'cap' | 'ex'} ${'text' | 'ideographic' | 'ideographic-ink' | 'alphabetic'}`"
+        "block",
+        "block-start",
+        "block-end"
       ]
     }
   ],
   "removed": [
     {
-      "property": "textBox",
+      "property": "marginTrim",
       "values": [
-        "cap",
-        "ex",
-        "`${'text' | 'cap' | 'ex' | 'ideographic' | 'ideographic-ink'} ${'text' | 'alphabetic' | 'ideographic' | 'ideographic-ink'}`"
-      ]
-    },
-    {
-      "property": "textBoxEdge",
-      "values": [
-        "cap",
-        "ex",
-        "`${'text' | 'cap' | 'ex' | 'ideographic' | 'ideographic-ink'} ${'text' | 'alphabetic' | 'ideographic' | 'ideographic-ink'}`"
+        "in-flow",
+        "all"
       ]
     }
   ]
