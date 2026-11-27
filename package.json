@@ -1,6 +1,6 @@
 {
   "name": "cssdefs",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "TypeScript types for every CSS property, regenerated weekly from MDN and webref",
   "license": "MIT",
   "author": "zss-labs",
@@ -36,11 +36,11 @@
     "provenance": true
   },
   "devDependencies": {
-    "@mdn/browser-compat-data": "^8.1.9",
+    "@mdn/browser-compat-data": "^8.1.10",
     "@types/node": "^26.6.6",
-    "@webref/css": "^8.7.9",
+    "@webref/css": "^8.7.10",
     "css-tree": "^3.2.1",
-    "mdn-data": "^2.37.2",
+    "mdn-data": "^2.38.1",
     "prettier": "^3.10.1",
     "typescript": "^6.0.3"
   }
