@@ -9,14 +9,14 @@ importers:
   .:
     devDependencies:
       '@mdn/browser-compat-data':
-        specifier: ^8.1.10
-        version: 8.1.10
+        specifier: ^8.1.12
+        version: 8.1.12
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6
       '@webref/css':
-        specifier: ^8.7.10
-        version: 8.7.10(css-tree@3.2.1)
+        specifier: ^8.8.2
+        version: 8.8.2(css-tree@3.2.1)
       css-tree:
         specifier: ^3.2.1
         version: 3.2.1
@@ -32,14 +32,14 @@ importers:
 
 packages:
 
-  '@mdn/browser-compat-data@8.1.10':
-    resolution: {integrity: sha512-hz+rLSYXWOcBI8OF+xMzVpA1vxbtYbYSPLPiw/IhKMTiKL7L5+YuyGDPr+QKhnRsgYERxvi4MYc0J74JTakD7A==}
+  '@mdn/browser-compat-data@8.1.12':
+    resolution: {integrity: sha512-4/i7u+KCjhfpOcjfb+zpRKytIBMXUX9gLfjqA6EAAUhtOdpXHFqh+gW4VovJti1kWNTwpeaFQCyqV4GtHp2EQA==}
 
   '@types/node@26.6.6':
     resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
 
-  '@webref/css@8.7.10':
-    resolution: {integrity: sha512-RMzZwF9XtX4x2wVjO2zAVJJu5Rofs5RktWlEhegwpdB4Z72BfpLfaRfGVQxV5qCSNDxa1vLlex35Yw7GRLTPdA==}
+  '@webref/css@8.8.2':
+    resolution: {integrity: sha512-z0x3QD2xf3jI2x+K0Kd84jF+a3vDZd8DO5DlJxXBqETrAv7zLDGE+q2GFt7ykw29/Lk+Fo/JrpUZ6kSDyfhsfw==}
     peerDependencies:
       css-tree: ^3.2.1
 
@@ -58,8 +58,8 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
-  source-map-js@1.2.4:
-    resolution: {integrity: sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==}
+  source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
 
   typescript@6.0.3:
@@ -72,20 +72,20 @@ packages:
 
 snapshots:
 
-  '@mdn/browser-compat-data@8.1.10': {}
+  '@mdn/browser-compat-data@8.1.12': {}
 
   '@types/node@26.6.6':
     dependencies:
       undici-types: 8.9.0
 
-  '@webref/css@8.7.10(css-tree@3.2.1)':
+  '@webref/css@8.8.2(css-tree@3.2.1)':
     dependencies:
       css-tree: 3.2.1
 
   css-tree@3.2.1:
     dependencies:
       mdn-data: 2.27.1
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
 
   mdn-data@2.27.1: {}
 
@@ -93,7 +93,7 @@ snapshots:
 
   prettier@3.10.1: {}
 
-  source-map-js@1.2.4: {}
+  source-map-js@1.3.0: {}
 
   typescript@6.0.3: {}
 
