@@ -1,22 +1,79 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-12-04",
   "added": [
     {
-      "property": "marginTrim",
-      "values": [
-        "block",
-        "block-start",
-        "block-end"
-      ]
+      "property": "corner",
+      "values": []
+    },
+    {
+      "property": "cornerBlockEnd",
+      "values": []
+    },
+    {
+      "property": "cornerBlockStart",
+      "values": []
+    },
+    {
+      "property": "cornerBottom",
+      "values": []
+    },
+    {
+      "property": "cornerBottomLeft",
+      "values": []
+    },
+    {
+      "property": "cornerBottomRight",
+      "values": []
+    },
+    {
+      "property": "cornerEndEnd",
+      "values": []
+    },
+    {
+      "property": "cornerEndStart",
+      "values": []
+    },
+    {
+      "property": "cornerInlineEnd",
+      "values": []
+    },
+    {
+      "property": "cornerInlineStart",
+      "values": []
+    },
+    {
+      "property": "cornerLeft",
+      "values": []
+    },
+    {
+      "property": "cornerRight",
+      "values": []
+    },
+    {
+      "property": "cornerStartEnd",
+      "values": []
+    },
+    {
+      "property": "cornerStartStart",
+      "values": []
+    },
+    {
+      "property": "cornerTop",
+      "values": []
+    },
+    {
+      "property": "cornerTopLeft",
+      "values": []
+    },
+    {
+      "property": "cornerTopRight",
+      "values": []
     }
   ],
   "removed": [
     {
-      "property": "marginTrim",
-      "values": [
-        "in-flow",
-        "all"
-      ]
+      "property": "textDecorationSkipSpaces",
+      "values": []
     }
   ]
 }
