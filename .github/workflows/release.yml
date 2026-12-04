@@ -2,7 +2,7 @@ name: Release
 
 on:
   schedule:
-    - cron: '17 23 * * 4'
+    - cron: '17 16 * * 5'
   workflow_dispatch:
   push:
     branches:
