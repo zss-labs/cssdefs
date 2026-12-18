@@ -1280,7 +1280,8 @@ type scrollMarginInlineStart = scrollMargin;
 type scrollMarginLeft = scrollMargin;
 type scrollMarginRight = scrollMargin;
 type scrollMarginTop = scrollMargin;
-type scrollMarkerGroup = 'none' | 'before' | 'after';
+type scrollMarkerGroup =
+  'none' | 'before' | 'after' | 'links' | 'tabs' | StableString;
 type scrollPadding = 'auto' | number | StableString;
 type scrollPaddingBlock = scrollPadding;
 type scrollPaddingBlockEnd = scrollPadding;
@@ -1352,6 +1353,7 @@ type textAutospace =
   | 'replace'
   | 'auto'
   | StableString;
+type textAutospaceSize = number | StableString;
 type textBox =
   | 'normal'
   | 'none'
@@ -1403,6 +1405,7 @@ type textDecorationSkip =
   | 'box-decoration'
   | StableString;
 type textDecorationSkipInk = 'auto' | 'all' | 'none';
+type textDecorationSkipSpaces = 'none' | 'all' | 'start' | 'end' | StableString;
 type textDecorationStyle = 'solid' | 'double' | 'dotted' | 'dashed' | 'wavy';
 type textDecorationThickness = 'auto' | 'from-font' | number | StableString;
 type textEmphasis =
@@ -2128,6 +2131,7 @@ export type CSSDefs = Readonly<{
   textAlignLast?: all | textAlignLast;
   textAnchor?: all | textAnchor;
   textAutospace?: all | textAutospace;
+  textAutospaceSize?: all | textAutospaceSize;
   textBox?: all | textBox;
   textBoxEdge?: all | textBoxEdge;
   textBoxTrim?: all | textBoxTrim;
@@ -2138,6 +2142,7 @@ export type CSSDefs = Readonly<{
   textDecorationLine?: all | textDecorationLine;
   textDecorationSkip?: all | textDecorationSkip;
   textDecorationSkipInk?: all | textDecorationSkipInk;
+  textDecorationSkipSpaces?: all | textDecorationSkipSpaces;
   textDecorationStyle?: all | textDecorationStyle;
   textDecorationThickness?: all | textDecorationThickness;
   textEmphasis?: all | textEmphasis;
