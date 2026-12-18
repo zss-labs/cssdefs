@@ -1,79 +1,21 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-18",
   "added": [
     {
-      "property": "corner",
-      "values": []
+      "property": "scrollMarkerGroup",
+      "values": [
+        "links",
+        "tabs"
+      ]
     },
     {
-      "property": "cornerBlockEnd",
+      "property": "textAutospaceSize",
       "values": []
     },
-    {
-      "property": "cornerBlockStart",
-      "values": []
-    },
-    {
-      "property": "cornerBottom",
-      "values": []
-    },
-    {
-      "property": "cornerBottomLeft",
-      "values": []
-    },
-    {
-      "property": "cornerBottomRight",
-      "values": []
-    },
-    {
-      "property": "cornerEndEnd",
-      "values": []
-    },
-    {
-      "property": "cornerEndStart",
-      "values": []
-    },
-    {
-      "property": "cornerInlineEnd",
-      "values": []
-    },
-    {
-      "property": "cornerInlineStart",
-      "values": []
-    },
-    {
-      "property": "cornerLeft",
-      "values": []
-    },
-    {
-      "property": "cornerRight",
-      "values": []
-    },
-    {
-      "property": "cornerStartEnd",
-      "values": []
-    },
-    {
-      "property": "cornerStartStart",
-      "values": []
-    },
-    {
-      "property": "cornerTop",
-      "values": []
-    },
-    {
-      "property": "cornerTopLeft",
-      "values": []
-    },
-    {
-      "property": "cornerTopRight",
-      "values": []
-    }
-  ],
-  "removed": [
     {
       "property": "textDecorationSkipSpaces",
       "values": []
     }
-  ]
+  ],
+  "removed": []
 }
