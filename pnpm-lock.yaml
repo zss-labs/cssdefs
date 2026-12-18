@@ -9,20 +9,20 @@ importers:
   .:
     devDependencies:
       '@mdn/browser-compat-data':
-        specifier: ^8.1.12
-        version: 8.1.12
+        specifier: ^8.1.14
+        version: 8.1.14
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6
       '@webref/css':
-        specifier: ^8.8.2
-        version: 8.8.2(css-tree@3.2.1)
+        specifier: ^8.8.4
+        version: 8.8.4(css-tree@3.2.1)
       css-tree:
         specifier: ^3.2.1
         version: 3.2.1
       mdn-data:
-        specifier: ^2.38.1
-        version: 2.38.1
+        specifier: ^2.39.0
+        version: 2.39.0
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -32,14 +32,14 @@ importers:
 
 packages:
 
-  '@mdn/browser-compat-data@8.1.12':
-    resolution: {integrity: sha512-4/i7u+KCjhfpOcjfb+zpRKytIBMXUX9gLfjqA6EAAUhtOdpXHFqh+gW4VovJti1kWNTwpeaFQCyqV4GtHp2EQA==}
+  '@mdn/browser-compat-data@8.1.14':
+    resolution: {integrity: sha512-nIUMIb8iiEJMU9B/gPRTn01WAgZ0xw1Ig6QHY/4FLe/J7WpwruAZfJXwtnI/iiHPoVsMgCuZEZzNv+uff4RBeA==}
 
   '@types/node@26.6.6':
     resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
 
-  '@webref/css@8.8.2':
-    resolution: {integrity: sha512-z0x3QD2xf3jI2x+K0Kd84jF+a3vDZd8DO5DlJxXBqETrAv7zLDGE+q2GFt7ykw29/Lk+Fo/JrpUZ6kSDyfhsfw==}
+  '@webref/css@8.8.4':
+    resolution: {integrity: sha512-LPQjIPnD+ThecXKrFfebxj3nwRyCGo1u/ktvqrXu3UzBnyrYG8+dhdvp2cx43XE/K+n5rkC7zHbpWDm49GQZjw==}
     peerDependencies:
       css-tree: ^3.2.1
 
@@ -50,8 +50,8 @@ packages:
   mdn-data@2.27.1:
     resolution: {integrity: sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ==}
 
-  mdn-data@2.38.1:
-    resolution: {integrity: sha512-Szm3orFLXzfE0+i+lTqxl37von6JY7Du5PRj7Lw6ScS4NiLVK5565eWJ9JkpImJ26OWkXXgX6r4Q51SZYcLHCw==}
+  mdn-data@2.39.0:
+    resolution: {integrity: sha512-fBXxz7+F85pp4R5XvwTjEjVDF79jX0okIyEBCshHIUL4mG9PphOQ1COprPy1psbmoQz40bAOD/BTP3Lfbey/2g==}
 
   prettier@3.10.1:
     resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
@@ -72,13 +72,13 @@ packages:
 
 snapshots:
 
-  '@mdn/browser-compat-data@8.1.12': {}
+  '@mdn/browser-compat-data@8.1.14': {}
 
   '@types/node@26.6.6':
     dependencies:
       undici-types: 8.9.0
 
-  '@webref/css@8.8.2(css-tree@3.2.1)':
+  '@webref/css@8.8.4(css-tree@3.2.1)':
     dependencies:
       css-tree: 3.2.1
 
@@ -89,7 +89,7 @@ snapshots:
 
   mdn-data@2.27.1: {}
 
-  mdn-data@2.38.1: {}
+  mdn-data@2.39.0: {}
 
   prettier@3.10.1: {}
 
