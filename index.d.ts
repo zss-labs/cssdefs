@@ -1540,6 +1540,7 @@ type WebkitLineClamp = lineClamp;
 type WebkitMaskImage = maskImage;
 type WebkitTapHighlightColor = color;
 type WebkitTextFillColor = color;
+type WebkitTextStroke = Color | number | StableString;
 type WebkitTextStrokeColor = color;
 type WebkitTextStrokeWidth = number | StableString;
 type whiteSpace =
@@ -2209,6 +2210,7 @@ export type CSSDefs = Readonly<{
   WebkitMaskImage?: all | WebkitMaskImage;
   WebkitTapHighlightColor?: all | WebkitTapHighlightColor;
   WebkitTextFillColor?: all | WebkitTextFillColor;
+  WebkitTextStroke?: all | WebkitTextStroke;
   WebkitTextStrokeColor?: all | WebkitTextStrokeColor;
   WebkitTextStrokeWidth?: all | WebkitTextStrokeWidth;
   whiteSpace?: all | whiteSpace;
