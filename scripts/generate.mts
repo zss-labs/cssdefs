@@ -126,6 +126,7 @@ const prefixed: Record<string, string> = {
     properties['-webkit-tap-highlight-color'].syntax,
   '-webkit-mask-image': properties['-webkit-mask-image'].syntax,
   '-webkit-text-fill-color': properties['-webkit-text-fill-color'].syntax,
+  '-webkit-text-stroke': properties['-webkit-text-stroke'].syntax,
   '-webkit-text-stroke-width': properties['-webkit-text-stroke-width'].syntax,
   '-webkit-text-stroke-color': properties['-webkit-text-stroke-color'].syntax,
   '-webkit-line-clamp': properties['-webkit-line-clamp'].syntax,
