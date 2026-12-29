@@ -44,6 +44,7 @@ export type valid = [
   T<IsValid<'gridRowEnd', '1\t-πA'>>,
   T<IsValid<'containerName', '\n  カード\n  見出し\n'>>,
   T<IsValid<'containerName', 'カード\t!important'>>,
+  T<IsValid<'containerName', '\n\t\tカード\n\t\t見出し\n\t'>>,
 ];
 export type invalid = [
   F<IsValid<'border', '1px\tsoild\tred'>>,
@@ -73,6 +74,8 @@ export type invalid = [
   F<IsValid<'containerName', 'カード\n12px'>>,
   F<IsValid<'containerName', '\t12px'>>,
   F<IsValid<'containerName', '\n12px'>>,
+  F<IsValid<'containerName', '\n\t\tカード\n\t\t12px\n\t'>>,
+  F<IsValid<'transition', '\n\t\tcolor 1s,\n\t\topacity 2sx\n\t'>>,
 ];
 export const c: CheckValue<'width', 'clmap(1px, 2px, 3px)'> =
   'clamp(1px, 2px, 3px)';
