@@ -82,7 +82,7 @@ type HexDigit =
   | 'd'
   | 'e'
   | 'f';
-type HexEnd = '' | `${' ' | ',' | '/' | '!'}${string}`;
+type HexEnd = '' | `${' ' | ',' | '/' | '!' | '\n' | '\t'}${string}`;
 type HexRun<S extends string, N extends 0[] = []> = S extends HexEnd
   ? N['length'] extends 3 | 4 | 6 | 8
     ? true
@@ -326,7 +326,11 @@ export type IsValid<
             ? true
             : S extends `${infer A}!important`
               ? IsValid<K, A>
-              : Fallback<S & string>;
+              : S extends `${infer A}\n${infer B}`
+                ? IsValid<K, `${A} ${B}`>
+                : S extends `${infer A}\t${infer B}`
+                  ? IsValid<K, `${A} ${B}`>
+                  : Fallback<S & string>;
 type Keywords<N> = N extends ['t', infer L]
   ? L extends string
     ? {} extends Record<L, 1>
