@@ -35,6 +35,15 @@ export type valid = [
   T<IsValid<'border', '1px\tsolid\tred'>>,
   T<IsValid<'border', '1px solid #fff\n'>>,
   T<IsValid<'transition', '\n  color 1s,\n  opacity 2s\n'>>,
+  T<IsValid<'containerName', 'カード'>>,
+  T<IsValid<'containerName', 'カード 見出し'>>,
+  T<IsValid<'containerName', 'card' | 'カード'>>,
+  T<IsValid<'animation', 'フェード 1s ease, 回転 2s'>>,
+  T<IsValid<'fontFamily', '游ゴシック, sans-serif'>>,
+  T<IsValid<'gridRow', '-zπ/-zπ'>>,
+  T<IsValid<'gridRowEnd', '1\t-πA'>>,
+  T<IsValid<'containerName', '\n  カード\n  見出し\n'>>,
+  T<IsValid<'containerName', 'カード\t!important'>>,
 ];
 export type invalid = [
   F<IsValid<'border', '1px\tsoild\tred'>>,
@@ -56,6 +65,14 @@ export type invalid = [
   F<IsValid<'animationName', 'spin, inherit'>>,
   F<IsValid<'fontFamily', 'Inter, unset'>>,
   F<IsValid<'color', 'red inherit !important'>>,
+  F<IsValid<'width', '１px'>>,
+  F<IsValid<'color', '赤'>>,
+  F<IsValid<'border', '1px 実線 red'>>,
+  F<IsValid<'containerName', 'カード 12px'>>,
+  F<IsValid<'containerName', 'カード\t12px'>>,
+  F<IsValid<'containerName', 'カード\n12px'>>,
+  F<IsValid<'containerName', '\t12px'>>,
+  F<IsValid<'containerName', '\n12px'>>,
 ];
 export const c: CheckValue<'width', 'clmap(1px, 2px, 3px)'> =
   'clamp(1px, 2px, 3px)';
