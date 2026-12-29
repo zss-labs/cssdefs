@@ -16,8 +16,11 @@ jobs:
       - name: Regenerate the types
         run: pnpm generate
 
-      - name: Check that index.d.ts is up to date
-        run: git diff --exit-code -- index.d.ts
+      - name: Check that the generated files are up to date
+        run: git diff --exit-code -- index.d.ts check.d.ts
 
       - name: Type-check
         run: pnpm typecheck
+
+      - name: Test the value checks
+        run: pnpm test
