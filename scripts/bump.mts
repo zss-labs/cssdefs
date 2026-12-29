@@ -49,23 +49,17 @@ const read = (text: string) => {
   return properties;
 };
 
-const committed = (name: string) => {
-  try {
-    return execFileSync('git', ['show', `HEAD:${name}`], { encoding: 'utf8' });
-  } catch {
-    return '';
-  }
-};
-
-const previous = committed('index.d.ts');
-const check = path.join(import.meta.dirname, '..', 'check.d.ts');
-const unchanged =
-  committed('check.d.ts') === fs.readFileSync(check, 'utf8') ? 'none' : 'patch';
+let previous = '';
+try {
+  previous = execFileSync('git', ['show', 'HEAD:index.d.ts'], {
+    encoding: 'utf8',
+  });
+} catch {}
 
 const current = fs.readFileSync(file, 'utf8');
 
 if (previous === current) {
-  console.log(unchanged);
+  console.log('none');
 } else if (!previous) {
   console.log('patch');
 } else {
@@ -113,6 +107,6 @@ if (previous === current) {
     console.error(`Added: ${describe(added)}`);
     console.log('patch');
   } else {
-    console.log(unchanged);
+    console.log('none');
   }
 }
