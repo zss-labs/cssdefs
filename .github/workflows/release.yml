@@ -40,6 +40,10 @@ jobs:
         if: steps.bump.outputs.level != 'none'
         run: pnpm typecheck
 
+      - name: Test the value checks
+        if: steps.bump.outputs.level != 'none'
+        run: pnpm test
+
       - name: Commit each file and push
         if: steps.bump.outputs.level != 'none'
         run: |
@@ -54,6 +58,7 @@ jobs:
           }
           commit pnpm-lock.yaml 'chore: update the MDN and webref data in pnpm-lock.yaml'
           commit index.d.ts 'chore: regenerate the CSS types in index.d.ts'
+          commit check.d.ts 'chore: regenerate the value checks in check.d.ts'
           commit changes.json 'chore: record the type changes in changes.json'
           commit package.json "chore: release $(node -p "require('./package.json').version") in package.json"
           git push
@@ -77,5 +82,6 @@ jobs:
             echo "$name@$version is already published"
           else
             pnpm typecheck
+            pnpm test
             npm publish
           fi
