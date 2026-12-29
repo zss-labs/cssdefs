@@ -22,13 +22,24 @@
     "typescript",
     "typings"
   ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./check": {
+      "types": "./check.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
   "types": "index.d.ts",
   "files": [
+    "check.d.ts",
     "index.d.ts"
   ],
   "scripts": {
     "generate": "node scripts/generate.mts",
-    "typecheck": "tsc --noEmit --strict index.d.ts",
+    "typecheck": "tsc --noEmit --strict index.d.ts check.d.ts",
+    "test": "node test/values.mts && node test/engine.mts && node test/wpt.mts && node test/readme.mts && tsc -p test",
     "bump": "node scripts/bump.mts"
   },
   "publishConfig": {
