@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import prettier from 'prettier';
-import { generateCheck } from './check.mts';
 import {
   parse,
   propertySyntaxes,
@@ -362,10 +361,4 @@ fs.writeFileSync(
 
 console.log(
   `${entries.length} properties and ${aliasLines.length} aliases written to ${output}`,
-);
-
-await generateCheck(
-  sources
-    .map(([name]) => ({ key: camelCase(name), name }))
-    .sort((a, b) => a.key.localeCompare(b.key)),
 );
