@@ -389,7 +389,8 @@ type appearance =
   | 'progress-bar'
   | 'button'
   | 'textfield'
-  | 'menulist-button';
+  | 'menulist-button'
+  | 'base-select';
 type aspectRatio = 'auto' | number | StableString;
 type backdropFilter = 'none' | StableString;
 type backfaceVisibility = 'visible' | 'hidden';
@@ -407,7 +408,15 @@ type backgroundPositionY =
   'center' | 'top' | 'bottom' | 'y-start' | 'y-end' | number | StableString;
 type backgroundRepeat = RepeatStyle | StableString;
 type backgroundSize = BgSize | number | StableString;
-type baselineShift = 'sub' | 'super' | 'baseline' | number | StableString;
+type baselineShift =
+  | 'sub'
+  | 'super'
+  | 'baseline'
+  | 'top'
+  | 'center'
+  | 'bottom'
+  | number
+  | StableString;
 type baselineSource = 'auto' | 'first' | 'last';
 type blockSize =
   | 'auto'
@@ -702,6 +711,8 @@ type display =
   | 'inline-table'
   | 'inline-flex'
   | 'inline-grid'
+  | 'grid-lanes'
+  | 'inline-grid-lanes'
   | StableString;
 type dominantBaseline =
   | 'auto'
@@ -791,7 +802,7 @@ type fontSynthesis =
   'none' | 'weight' | 'style' | 'small-caps' | 'position' | StableString;
 type fontSynthesisPosition = 'auto' | 'none';
 type fontSynthesisSmallCaps = 'auto' | 'none';
-type fontSynthesisStyle = 'auto' | 'none';
+type fontSynthesisStyle = 'auto' | 'none' | 'oblique-only';
 type fontSynthesisWeight = 'auto' | 'none';
 type fontVariant =
   | 'normal'
@@ -895,12 +906,12 @@ type gridAutoFlow = 'row' | 'column' | 'dense' | StableString;
 type gridAutoRows = TrackBreadth | number | StableString;
 type gridColumn = 'auto' | number | StableString;
 type gridColumnEnd = gridColumn;
-type gridColumnGap = number | StableString;
+type gridColumnGap = 'normal' | number | StableString;
 type gridColumnStart = gridColumn;
-type gridGap = number | StableString;
+type gridGap = 'normal' | number | StableString;
 type gridRow = 'auto' | number | StableString;
 type gridRowEnd = gridRow;
-type gridRowGap = number | StableString;
+type gridRowGap = 'normal' | number | StableString;
 type gridRowStart = gridRow;
 type gridTemplate = 'none' | StableString;
 type gridTemplateAreas = 'none' | StableString;
@@ -921,7 +932,7 @@ type hyphenateCharacter = 'auto' | StableString;
 type hyphenateLimitChars = 'auto' | number | StableString;
 type hyphenateLimitLines = 'no-limit' | number | StableString;
 type hyphens = 'none' | 'manual' | 'auto';
-type imageOrientation = 'from-image' | 'flip' | StableString;
+type imageOrientation = 'from-image' | 'flip' | 'none' | StableString;
 type imageRendering = 'auto' | 'crisp-edges' | 'pixelated' | 'smooth';
 type imageResolution = 'from-image' | StableString;
 type imeMode = 'auto' | 'normal' | 'active' | 'inactive' | 'disabled';
@@ -1127,7 +1138,7 @@ type orphans = number | StableString;
 type outline =
   LineWidth | 'auto' | OutlineLineStyle | Color | number | StableString;
 type outlineColor = 'auto' | Color | StableString;
-type outlineOffset = number | StableString;
+type outlineOffset = 'inset' | number | StableString;
 type outlineStyle = 'auto' | OutlineLineStyle;
 type outlineWidth = LineWidth | number | StableString;
 type overflow =
@@ -1142,10 +1153,10 @@ type overflowX = 'visible' | 'hidden' | 'clip' | 'scroll' | 'auto';
 type overflowY = 'visible' | 'hidden' | 'clip' | 'scroll' | 'auto';
 type overlay = 'none' | 'auto';
 type overscrollBehavior = 'contain' | 'none' | 'auto' | StableString;
-type overscrollBehaviorBlock = 'contain' | 'none' | 'auto';
-type overscrollBehaviorInline = 'contain' | 'none' | 'auto';
-type overscrollBehaviorX = 'contain' | 'none' | 'auto';
-type overscrollBehaviorY = 'contain' | 'none' | 'auto';
+type overscrollBehaviorBlock = 'contain' | 'none' | 'auto' | 'chain';
+type overscrollBehaviorInline = 'contain' | 'none' | 'auto' | 'chain';
+type overscrollBehaviorX = 'contain' | 'none' | 'auto' | 'chain';
+type overscrollBehaviorY = 'contain' | 'none' | 'auto' | 'chain';
 type padding = number | StableString;
 type paddingBlock = padding;
 type paddingBlockEnd = padding;
@@ -1202,7 +1213,8 @@ type pointerEvents =
   | 'fill'
   | 'stroke'
   | 'all'
-  | 'inherit';
+  | 'inherit'
+  | 'bounding-box';
 type position = 'static' | 'relative' | 'absolute' | 'sticky' | 'fixed';
 type positionAnchor =
   'normal' | 'auto' | 'none' | 'match-parent' | StableString;
@@ -1245,7 +1257,7 @@ type rowRuleVisibilityItems = 'all' | 'around' | 'between' | 'normal';
 type rowRuleWidth = LineWidth | number | StableString;
 type rubyAlign = 'start' | 'center' | 'space-between' | 'space-around';
 type rubyMerge = 'separate' | 'collapse' | 'auto';
-type rubyOverhang = 'auto' | 'none';
+type rubyOverhang = 'auto' | 'none' | 'spaces';
 type rubyPosition =
   'alternate' | 'over' | 'under' | 'inter-character' | StableString;
 type rule = LineWidth | LineStyle | Color | number | StableString;
@@ -1341,7 +1353,14 @@ type tabSize = number | StableString;
 type textAlign =
   'start' | 'end' | 'left' | 'right' | 'center' | 'justify' | 'match-parent';
 type textAlignLast =
-  'auto' | 'start' | 'end' | 'left' | 'right' | 'center' | 'justify';
+  | 'auto'
+  | 'start'
+  | 'end'
+  | 'left'
+  | 'right'
+  | 'center'
+  | 'justify'
+  | 'match-parent';
 type textAnchor = 'start' | 'middle' | 'end';
 type textAutospace =
   | 'normal'
@@ -1403,6 +1422,7 @@ type textDecorationSkip =
   | 'trailing-spaces'
   | 'edges'
   | 'box-decoration'
+  | 'auto'
   | StableString;
 type textDecorationSkipInk = 'auto' | 'all' | 'none';
 type textDecorationSkipSpaces = 'none' | 'all' | 'start' | 'end' | StableString;
@@ -1457,7 +1477,7 @@ type textWrap =
   'wrap' | 'nowrap' | 'auto' | 'balance' | 'stable' | 'pretty' | StableString;
 type textWrapMode = 'wrap' | 'nowrap';
 type textWrapStyle = 'auto' | 'balance' | 'stable' | 'pretty';
-type timelineScope = 'none' | StableString;
+type timelineScope = 'none' | 'all' | StableString;
 type timelineTrigger = 'none' | StableString;
 type timelineTriggerActivationRange =
   'normal' | TimelineRangeName | number | StableString;
@@ -1577,7 +1597,7 @@ type windowDrag = 'none' | 'move';
 type wordBreak =
   'normal' | 'break-all' | 'keep-all' | 'break-word' | 'auto-phrase';
 type wordSpacing = 'normal' | number | StableString;
-type wordWrap = 'normal' | 'break-word';
+type wordWrap = 'normal' | 'break-word' | 'anywhere';
 type wrapInside = 'auto' | 'avoid';
 type writingMode =
   | 'horizontal-tb'
