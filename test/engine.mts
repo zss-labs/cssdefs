@@ -51,11 +51,21 @@ const text = '1px solid rebeccapurple';
 const typing = [...text].map(
   (_, i) => `create({ a: { border: '${text.slice(0, i + 1)}' } });`,
 );
+// Line breaks and tabs together once made the types grow without an end.
+const indented = Array.from({ length: 12 }, (_, i) => {
+  const lines = [...Array(i).fill('opacity 1s'), 'color 2sx'];
+  const value = `\n\t\t${lines.join(',\n\t\t')}\n\t`;
+  return `create({ a: { transition: ${JSON.stringify(value)} } });`;
+});
 const limits = {
   'one valid value': [real.instantiations / values.length, 550],
   'one unfinished value': [
     check('typing.ts', shapes[0], typing).instantiations / typing.length,
     27_000,
+  ],
+  'one unfinished value over several lines': [
+    check('indented.ts', shapes[0], indented).instantiations / indented.length,
+    270_000,
   ],
 };
 for (const [name, [used, limit]] of Object.entries(limits)) {
