@@ -1,139 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import prettier from 'prettier';
-
-const require = createRequire(import.meta.url);
-const csstree = require('css-tree') as {
-  definitionSyntax: { parse: (syntax: string) => SyntaxNode };
-};
-const properties = require('mdn-data/css/properties.json') as Record<
-  string,
-  { syntax: string; status: string }
->;
-const syntaxes = require('mdn-data/css/syntaxes.json') as Record<
-  string,
-  { syntax: string }
->;
-const webref = require('@webref/css/css.json') as {
-  properties: { name: string; syntax?: string }[];
-  types: { name: string; syntax?: string }[];
-};
-const bcd = require('@mdn/browser-compat-data') as {
-  css: {
-    properties: Record<
-      string,
-      { __compat?: { support: Record<string, Support | Support[]> } }
-    >;
-  };
-};
-
-type Support = {
-  version_added?: string | boolean | null;
-  version_removed?: string;
-  flags?: unknown[];
-  prefix?: string;
-  alternative_name?: string;
-  partial_implementation?: boolean;
-} | null;
-
-const ships = (entry: Support) =>
-  !!entry &&
-  typeof entry.version_added === 'string' &&
-  entry.version_added !== 'preview' &&
-  !entry.version_removed &&
-  !entry.flags &&
-  !entry.prefix &&
-  !entry.alternative_name &&
-  !entry.partial_implementation;
-
-const webrefProperties = new Map(
-  webref.properties.map((property) => [property.name, property.syntax]),
-);
-const webrefTypes = new Map(
-  webref.types
-    .filter((type) => type.syntax)
-    .map((type) => [type.name, { syntax: type.syntax! }]),
-);
-
-const propertySyntaxes: Record<string, string> = Object.fromEntries(
-  Object.entries(properties).map(([name, data]) => [name, data.syntax]),
-);
-for (const [name, feature] of Object.entries(bcd.css.properties)) {
-  if (
-    name.startsWith('-') ||
-    name === 'custom-property' ||
-    name in propertySyntaxes
-  ) {
-    continue;
-  }
-  if (
-    !['chrome', 'firefox', 'safari'].some((browser) =>
-      [feature.__compat?.support[browser] ?? null].flat().some(ships),
-    )
-  ) {
-    continue;
-  }
-  propertySyntaxes[name] = webrefProperties.get(name) ?? '<any-value>';
-}
-for (const [name, feature] of Object.entries(bcd.css.properties)) {
-  const browsers = ['chrome', 'firefox', 'safari'];
-  if (
-    browsers.some((browser) =>
-      [feature.__compat?.support[browser] ?? null].flat().some(ships),
-    )
-  ) {
-    continue;
-  }
-  for (const browser of browsers) {
-    for (const entry of [feature.__compat?.support[browser] ?? null].flat()) {
-      const alias = entry?.alternative_name;
-      if (!alias || alias.startsWith('-') || alias in propertySyntaxes) {
-        continue;
-      }
-      if (!ships({ ...entry, alternative_name: undefined })) continue;
-      propertySyntaxes[alias] =
-        webrefProperties.get(alias) ??
-        propertySyntaxes[name] ??
-        webrefProperties.get(name) ??
-        '<any-value>';
-    }
-  }
-}
+import { generateCheck } from './check.mts';
+import {
+  parse,
+  propertySyntaxes,
+  sources,
+  typeDefinition,
+  type SyntaxNode,
+} from './syntaxes.mts';
 
 const output = path.join(import.meta.dirname, '..', 'index.d.ts');
-
-type SyntaxNode = {
-  type: string;
-  name?: string;
-  combinator?: string;
-  terms?: SyntaxNode[];
-  term?: SyntaxNode;
-  min?: number;
-  max?: number;
-  comma?: boolean;
-};
 
 type Values = {
   values: Set<string>;
   open: boolean;
   numeric: boolean;
   optional: boolean;
-};
-
-const prefixed: Record<string, string> = {
-  '-webkit-tap-highlight-color':
-    properties['-webkit-tap-highlight-color'].syntax,
-  '-webkit-mask-image': properties['-webkit-mask-image'].syntax,
-  '-webkit-text-fill-color': properties['-webkit-text-fill-color'].syntax,
-  '-webkit-text-stroke': properties['-webkit-text-stroke'].syntax,
-  '-webkit-text-stroke-width': properties['-webkit-text-stroke-width'].syntax,
-  '-webkit-text-stroke-color': properties['-webkit-text-stroke-color'].syntax,
-  '-webkit-line-clamp': properties['-webkit-line-clamp'].syntax,
-  '-ms-overflow-style': properties['-ms-overflow-style'].syntax,
-  '-webkit-font-smoothing': 'auto | none | antialiased | subpixel-antialiased',
-  '-webkit-background-clip': 'border-box | padding-box | content-box | text',
-  '-webkit-box-orient': 'horizontal | vertical | inline-axis | block-axis',
 };
 
 const numericTypes = new Set([
@@ -159,16 +42,6 @@ const open = (numeric = false, optional = false): Values => ({
   optional,
 });
 
-const parsed = new Map<string, SyntaxNode>();
-const parse = (syntax: string) => {
-  let node = parsed.get(syntax);
-  if (!node) {
-    node = csstree.definitionSyntax.parse(syntax);
-    parsed.set(syntax, node);
-  }
-  return node;
-};
-
 const usage = new Map<string, Set<string>>();
 const keywordCount = new Map<string, number>();
 const aliased = new Set<string>();
@@ -176,16 +49,13 @@ const aliases = new Map<string, Values>();
 let owner = '';
 
 const excludedTypes = new Set(['system-color', 'deprecated-system-color']);
-const webrefFirstTypes = new Set(['text-edge']);
 
 const expandType = (name: string, visiting: Set<string>): Values => {
   if (excludedTypes.has(name)) {
     return { values: new Set(), open: false, numeric: false, optional: false };
   }
   if (numericTypes.has(name)) return open(true);
-  const definition = webrefFirstTypes.has(name)
-    ? (webrefTypes.get(name) ?? syntaxes[name])
-    : (syntaxes[name] ?? webrefTypes.get(name));
+  const definition = typeDefinition(name);
   if (!definition || visiting.has(name)) return open();
   if (!usage.has(name)) usage.set(name, new Set());
   usage.get(name)!.add(owner);
@@ -390,10 +260,6 @@ const union = (expanded: Values, fallback = true) => {
   return parts.join(' | ');
 };
 
-const sources = Object.entries(propertySyntaxes)
-  .filter(([name]) => !name.startsWith('-') && name !== 'all')
-  .concat(Object.entries(prefixed));
-
 for (const [name, syntax] of sources) {
   owner = name;
   expand(parse(syntax), new Set());
@@ -496,4 +362,10 @@ fs.writeFileSync(
 
 console.log(
   `${entries.length} properties and ${aliasLines.length} aliases written to ${output}`,
+);
+
+await generateCheck(
+  sources
+    .map(([name]) => ({ key: camelCase(name), name }))
+    .sort((a, b) => a.key.localeCompare(b.key)),
 );
