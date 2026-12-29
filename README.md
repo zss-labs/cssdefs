@@ -125,7 +125,7 @@ declare function create<const T extends Record<string, object>>(
 - Values that contain a function, such as `calc()` or `rgb()`, beyond the names of the functions.
 - A negative value where only a part of the property allows it, as in `transition`.
 - What a number without a unit means. That depends on your library.
-- Names you choose, such as an animation name. An unquoted name has to start with an ASCII letter, `-` or `_`.
+- Names you choose, such as an animation name. An unquoted name has to start with a letter of any language, `-` or `_`.
 
 ## Versioning
 
