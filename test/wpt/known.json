@@ -2,8 +2,6 @@
   "rejected": [
     "alignItems: safe normal",
     "alignItems: unsafe normal",
-    "gridColumnEnd: π_ +5",
-    "gridRowEnd: 1 -πA",
     "justifyItems: safe normal",
     "justifyItems: unsafe normal",
     "placeItems: normal safe normal",
