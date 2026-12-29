@@ -29,6 +29,12 @@
     "./check": {
       "types": "./check.d.ts"
     },
+    "./index": {
+      "types": "./index.d.ts"
+    },
+    "./index.d.ts": {
+      "types": "./index.d.ts"
+    },
     "./package.json": "./package.json"
   },
   "types": "index.d.ts",
