@@ -130,7 +130,7 @@ declare function create<const T extends Record<string, object>>(
 ## Versioning
 
 - Patch: properties or values were added, or only `cssdefs/check` changed.
-- Minor: properties or values were removed from the specifications.
+- Minor: properties or values were removed from the specifications, or an entry point was added.
 - Major: the shape of `CSSDefs` changed.
 
 ## License
