@@ -1,9 +1,122 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-29",
   "added": [
     {
-      "property": "WebkitTextStroke",
-      "values": []
+      "property": "appearance",
+      "values": [
+        "base-select"
+      ]
+    },
+    {
+      "property": "baselineShift",
+      "values": [
+        "top",
+        "center",
+        "bottom"
+      ]
+    },
+    {
+      "property": "display",
+      "values": [
+        "grid-lanes",
+        "inline-grid-lanes"
+      ]
+    },
+    {
+      "property": "fontSynthesisStyle",
+      "values": [
+        "oblique-only"
+      ]
+    },
+    {
+      "property": "gridColumnGap",
+      "values": [
+        "normal"
+      ]
+    },
+    {
+      "property": "gridGap",
+      "values": [
+        "normal"
+      ]
+    },
+    {
+      "property": "gridRowGap",
+      "values": [
+        "normal"
+      ]
+    },
+    {
+      "property": "imageOrientation",
+      "values": [
+        "none"
+      ]
+    },
+    {
+      "property": "outlineOffset",
+      "values": [
+        "inset"
+      ]
+    },
+    {
+      "property": "overscrollBehaviorBlock",
+      "values": [
+        "chain"
+      ]
+    },
+    {
+      "property": "overscrollBehaviorInline",
+      "values": [
+        "chain"
+      ]
+    },
+    {
+      "property": "overscrollBehaviorX",
+      "values": [
+        "chain"
+      ]
+    },
+    {
+      "property": "overscrollBehaviorY",
+      "values": [
+        "chain"
+      ]
+    },
+    {
+      "property": "pointerEvents",
+      "values": [
+        "bounding-box"
+      ]
+    },
+    {
+      "property": "rubyOverhang",
+      "values": [
+        "spaces"
+      ]
+    },
+    {
+      "property": "textAlignLast",
+      "values": [
+        "match-parent"
+      ]
+    },
+    {
+      "property": "textDecorationSkip",
+      "values": [
+        "auto"
+      ]
+    },
+    {
+      "property": "timelineScope",
+      "values": [
+        "all"
+      ]
+    },
+    {
+      "property": "wordWrap",
+      "values": [
+        "anywhere"
+      ]
     }
   ],
   "removed": []
