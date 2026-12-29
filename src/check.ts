@@ -246,15 +246,30 @@ type AcceptsFirst<A, T extends string[]> = A extends [infer H, ...infer R]
     ? true
     : AcceptsFirst<R, T>
   : false;
-type Fallback<S extends string> = S extends
-  | `${string}${'(' | '"' | "'" | '\\' | '/*' | '--' | '-webkit-' | '-moz-' | '-ms-'}${string}`
-  | Global
-  ? true
-  : IsLiteral<S> extends false
+type Fallback<S extends string> =
+  S extends `${string}${'(' | '"' | "'" | '\\' | '/*' | '--' | '-webkit-' | '-moz-' | '-ms-'}${string}`
     ? true
-    : false;
+    : Split<Lowercase<S>> extends [Global]
+      ? true
+      : IsLiteral<S> extends false
+        ? true
+        : false;
+// `inherit` and the like are only valid alone, even where a name can stand.
+type MixesGlobal<T extends string[]> = T extends [
+  unknown,
+  unknown,
+  ...unknown[],
+]
+  ? [Extract<T[number], Global>] extends [never]
+    ? false
+    : true
+  : false;
 type Match<K extends keyof Properties, S extends string> = S extends Multiple
-  ? Accepts<Properties[K], Tokens<S>>
+  ? Tokens<S> extends infer T extends string[]
+    ? MixesGlobal<T> extends true
+      ? false
+      : Accepts<Properties[K], T>
+    : never
   : S extends Words[K]
     ? true
     : false;
