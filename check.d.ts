@@ -278,10 +278,11 @@ type Ascii =
   | '\\'
   | '\r'
   | '\f';
-type Spaced<S extends string> = S extends
-  `${infer A}\n${infer B}` | `${infer A}\t${infer B}`
+type Spaced<S extends string> = S extends `${infer A}\n${infer B}`
   ? Spaced<`${A} ${B}`>
-  : S;
+  : S extends `${infer A}\t${infer B}`
+    ? Spaced<`${A} ${B}`>
+    : S;
 // A name can start with any letter outside of ASCII, too many to list.
 type PlainNames<T extends string[]> = {
   [I in keyof T]: T[I] extends
@@ -361,11 +362,9 @@ type Accepted<
             ? true
             : S extends `${infer A}!important`
               ? Accepted<K, A>
-              : S extends `${infer A}\n${infer B}`
-                ? Accepted<K, `${A} ${B}`>
-                : S extends `${infer A}\t${infer B}`
-                  ? Accepted<K, `${A} ${B}`>
-                  : Fallback<S & string>;
+              : S extends `${string}${'\n' | '\t'}${string}`
+                ? Accepted<K, Spaced<S>>
+                : Fallback<S & string>;
 export type IsValid<
   K extends keyof Properties,
   S extends string | number,
@@ -457,9 +456,9 @@ type Suggest<K extends keyof Properties, V extends string> = V extends ''
       { readonly invalid: `'' is not a valid value of ${K}` }
     >
   : OrElse<
-      Keep<K, Edit<K, Split<V>>>,
+      Keep<K, Edit<K, Split<Spaced<V>>>>,
       OrElse<
-        Keep<K, Edit<K, Split<V>, true>>,
+        Keep<K, Edit<K, Split<Spaced<V>>, true>>,
         { readonly invalid: `'${V}' is not a valid value of ${K}` }
       >
     >;
