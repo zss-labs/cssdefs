@@ -23,6 +23,10 @@ export type valid = [
   T<IsValid<'color', 'RGB(1,2,3)'>>,
   T<IsValid<'width', string>>,
   T<IsValid<'padding', '4px !important'>>,
+  T<IsValid<'color', 'inherit !important'>>,
+  T<IsValid<'padding', 'Unset!important'>>,
+  T<IsValid<'animationName', 'inherit !important'>>,
+  T<IsValid<'color', 'red !important'>>,
 ];
 export type invalid = [
   F<IsValid<'padding', '-4px'>>,
@@ -39,6 +43,9 @@ export type invalid = [
   T<IsValid<'animationDelay', '-1s'>>,
   T<IsValid<'animation', 'spin 1s -1s'>>,
   T<IsValid<'transition', 'opacity 1s ease -1s'>>,
+  F<IsValid<'animationName', 'spin, inherit'>>,
+  F<IsValid<'fontFamily', 'Inter, unset'>>,
+  F<IsValid<'color', 'red inherit !important'>>,
 ];
 export const c: CheckValue<'width', 'clmap(1px, 2px, 3px)'> =
   'clamp(1px, 2px, 3px)';
