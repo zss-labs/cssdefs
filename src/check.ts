@@ -254,6 +254,49 @@ type Fallback<S extends string> =
       : IsLiteral<S> extends false
         ? true
         : false;
+type Ascii =
+  | Letter
+  | Uppercase<Letter>
+  | Digit
+  | '+'
+  | '#'
+  | '%'
+  | ','
+  | '/'
+  | '['
+  | ']'
+  | '!'
+  | '$'
+  | '&'
+  | '*'
+  | ':'
+  | ';'
+  | '<'
+  | '='
+  | '>'
+  | '?'
+  | '@'
+  | '^'
+  | '`'
+  | '{'
+  | '|'
+  | '}'
+  | '~'
+  | ')'
+  | '\\'
+  | '\r'
+  | '\f';
+type Spaced<S extends string> = S extends
+  `${infer A}\n${infer B}` | `${infer A}\t${infer B}`
+  ? Spaced<`${A} ${B}`>
+  : S;
+// A name can start with any letter outside of ASCII, too many to list.
+type PlainNames<T extends string[]> = {
+  [I in keyof T]: T[I] extends
+    '' | '-' | `--${string}` | `${'' | '-'}${Ascii}${string}`
+    ? T[I]
+    : 'a';
+};
 // `inherit` and the like are only valid alone, even where a name can stand.
 type MixesGlobal<T extends string[]> = T extends [
   unknown,
@@ -307,7 +350,7 @@ type InRange<K, S extends string> = K extends NonNegative
       ? false
       : true
     : true;
-export type IsValid<
+type Accepted<
   K extends keyof Properties,
   S extends string | number,
 > = S extends number
@@ -325,12 +368,24 @@ export type IsValid<
           : Match<K, Lowercase<S & string>> extends true
             ? true
             : S extends `${infer A}!important`
-              ? IsValid<K, A>
+              ? Accepted<K, A>
               : S extends `${infer A}\n${infer B}`
-                ? IsValid<K, `${A} ${B}`>
+                ? Accepted<K, `${A} ${B}`>
                 : S extends `${infer A}\t${infer B}`
-                  ? IsValid<K, `${A} ${B}`>
+                  ? Accepted<K, `${A} ${B}`>
                   : Fallback<S & string>;
+export type IsValid<
+  K extends keyof Properties,
+  S extends string | number,
+> = S extends string
+  ? Accepted<K, S> extends true
+    ? true
+    : Tokens<Spaced<S>> extends infer T extends string[]
+      ? PlainNames<T> extends T
+        ? false
+        : Accepted<K, Join<PlainNames<T>>>
+      : false
+  : Accepted<K, S>;
 type Keywords<N> = N extends ['t', infer L]
   ? L extends string
     ? {} extends Record<L, 1>
@@ -393,13 +448,13 @@ type Edit<
   P extends string = '',
 > = T extends [infer A extends string, ...infer R extends string[]]
   ? | (R extends [] ? (P extends `${infer Q} ` ? Q : never) : never)
-    | ([IsValid<K, A>, Every] extends [true, false]
+    | ([Accepted<K, A>, Every] extends [true, false]
         ? never
         : `${P}${Fix<Properties[K], A>}${R extends [] ? '' : ` ${Join<R>}`}`)
     | Edit<K, R, Every, `${P}${A} `>
   : never;
 type Keep<K extends keyof Properties, S> = S extends string
-  ? IsValid<K, S> extends true
+  ? Accepted<K, S> extends true
     ? S
     : never
   : never;
