@@ -27,8 +27,18 @@ export type valid = [
   T<IsValid<'padding', 'Unset!important'>>,
   T<IsValid<'animationName', 'inherit !important'>>,
   T<IsValid<'color', 'red !important'>>,
+  T<IsValid<'textCombineUpright', 'digits'>>,
+  T<IsValid<'textCombineUpright', 'digits 4'>>,
+  T<IsValid<'textCombineUpright', 'digits +2'>>,
+  T<IsValid<'textCombineUpright', 'digits 02'>>,
+  T<IsValid<'fontFamily', 'Arial,\nserif'>>,
+  T<IsValid<'border', '1px\tsolid\tred'>>,
+  T<IsValid<'border', '1px solid #fff\n'>>,
+  T<IsValid<'transition', '\n  color 1s,\n  opacity 2s\n'>>,
 ];
 export type invalid = [
+  F<IsValid<'border', '1px\tsoild\tred'>>,
+  F<IsValid<'padding', '4px\n-4px'>>,
   F<IsValid<'padding', '-4px'>>,
   F<IsValid<'padding', '4px -4px'>>,
   F<IsValid<'padding', -4>>,
